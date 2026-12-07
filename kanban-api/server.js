@@ -37,6 +37,63 @@ app.post('/api/tasks', async (req, res) => {
   res.status(201).json(task);
 });
 
+//タスク1件取得
+app.get('/api/tasks/:id', async (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.find((t) => t.id === id);
+
+  if(!task) {
+    const error = new Error('タスクが見つかりません');
+    error.status = 404;
+    throw error;
+  }
+  res.json(task);
+});
+
+// タスク更新
+app.put('/api/tasks/:id', async (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.find((t) => t.id === id);
+
+  if(!task) {
+    const error = new Error('タスクが見つかりません');
+    error.status = 404;
+    throw error;
+  }
+
+  const { title, status } = req.body ?? {};
+
+  if(typeof title !== 'string' || title.trim() == '') {
+    const error = new Error('titleが不正です');
+    error.status = 404;
+    throw error;
+  }
+
+  if(!['todo', 'doing', 'done'].includes(status)) {
+    const error = new Error('statusは todo / doing / done のいずれかです');
+    error.status = 400;
+    throw error;
+  }
+
+  task.title = title.trim();
+  task.status = status;
+  res.json(task);
+});
+
+// タスク削除
+app.delete('/api/tasks/:id', async (req, res) => {
+  const index = tasks.findIndex((t) => t.id === Number(req.params.id));
+
+  if(index === -1) {
+    const error = new Error('タスクが見つかりません');
+    error.status = 404;
+    throw error;
+  }
+
+  tasks.splice(index, 1);
+  res.status(204).end();
+});
+
 app.use((err, req, res, next) => {
   const status = err.status ?? 500;
   console.error(`[Error] ${err.message}`);
