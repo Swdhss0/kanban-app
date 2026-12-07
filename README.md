@@ -2,16 +2,16 @@
 
 <h4>起動方法</h4>
 <p>
-cd kanban-web
-npm run dev
-でフロントエンドを起動
+cd kanban-web\
+npm run dev\
+でフロントエンドを起動\
 
 ↓
 
-新しいタブにパワーシェル or コマンドプロンプトを開いて
-cd kanban-api
-npm run dev
-でバックエンドを起動
+新しいタブにパワーシェル or コマンドプロンプトを開いて\
+cd kanban-api\
+npm run dev\
+でバックエンドを起動\
 
 ↓
 
