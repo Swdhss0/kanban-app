@@ -1,6 +1,6 @@
 <h3>expres.js & Next.jsの簡単なtodoアプリ</h3>
 
-# <h4>起動方法</h4>
+<h4>起動方法</h4>
 <p>
 cd kanban-web
 npm run dev
@@ -17,5 +17,7 @@ npm run dev
 
 localhost:3000にアクセス
 </p>
-# <h4>今後つける予定の機能</h4>
-* <p>ログイン機能</p>
+<h4>今後つける予定の機能</h4>
+<p>
+  ・ログイン機能
+</p>
